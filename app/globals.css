@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NAVA'S BARBER SHOP — DESIGN SYSTEM
+   ============================================================ */
+
+@theme {
+  /* Gold / Amber palette */
+  --color-gold-50: #fdf8ef;
+  --color-gold-100: #f9edda;
+  --color-gold-200: #f2d7af;
+  --color-gold-300: #e9bc7a;
+  --color-gold-400: #d4a843;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #b08a1e;
+  --color-gold-700: #8f6c1a;
+  --color-gold-800: #76571e;
+  --color-gold-900: #64491e;
+
+  /* Dark palette */
+  --color-dark-50: #f5f5f7;
+  --color-dark-100: #e5e5ea;
+  --color-dark-200: #c8c8d0;
+  --color-dark-300: #9e9eab;
+  --color-dark-400: #6e6e80;
+  --color-dark-500: #535368;
+  --color-dark-600: #474759;
+  --color-dark-700: #3d3d4a;
+  --color-dark-800: #1a1a2e;
+  --color-dark-900: #0f0f1a;
+  --color-dark-950: #09090f;
+
+  /* Cream / Warm whites */
+  --color-cream-50: #fefdfb;
+  --color-cream-100: #fdf9f3;
+  --color-cream-200: #f5f0e8;
+  --color-cream-300: #ebe3d5;
+  --color-cream-400: #d9cdb8;
+
+  /* Font families */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-dark-900);
+  color: var(--color-cream-200);
+}
+
+::selection {
+  background-color: var(--color-gold-400);
+  color: var(--color-dark-900);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-700);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-500);
+}
+
+/* ---- Typography ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-cream-50);
+}
+
+/* ---- Utility animations ---- */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 168, 67, 0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.15), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+/* ---- Glass effect ---- */
+.glass {
+  background: rgba(15, 15, 26, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 168, 67, 0.12);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Gold gradient text ---- */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-gold-300), var(--color-gold-500), var(--color-gold-300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Button styles ---- */
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold-500), var(--color-gold-400));
+  color: var(--color-dark-900);
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 14px 32px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(212, 168, 67, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 168, 67, 0.5);
+  background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-300));
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-gold-400);
+  font-weight: 600;
+  border: 2px solid var(--color-gold-400);
+  border-radius: 9999px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: rgba(212, 168, 67, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(212, 168, 67, 0.2);
+}
+
+/* ---- Section divider ---- */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-700),
+    var(--color-gold-400),
+    var(--color-gold-700),
+    transparent
+  );
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* ---- Demo overlay styles ---- */
+.demo-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  max-width: 90vw;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 9999;
+  background: rgba(15, 15, 26, 0.95);
+  backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(212, 168, 67, 0.2);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.demo-panel.open {
+  transform: translateX(0);
+}
+
+.demo-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .demo-fab {
+    bottom: 80px;
+    right: 12px;
+  }
+}
+
+/* ---- SEO highlight overlay ---- */
+.seo-highlight {
+  outline: 3px dashed var(--color-gold-400) !important;
+  outline-offset: 4px;
+  position: relative;
+}
+
+.seo-highlight::after {
+  content: attr(data-seo-label);
+  position: absolute;
+  top: -28px;
+  left: 0;
+  background: var(--color-gold-500);
+  color: var(--color-dark-900);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 100;
+}
+
+/* ---- Editable field highlight ---- */
+[data-editable="true"].editing-active {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px;
+  cursor: text;
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 4px;
+}
+
+/* ---- Form styles ---- */
+.form-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: var(--color-cream-100);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-gold-400);
+  box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-input::placeholder {
+  color: rgba(245, 240, 232, 0.35);
+}
